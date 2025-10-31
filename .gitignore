@@ -1,8 +1,14 @@
-# --- OS cruft ---
+# ------------------------------
+# Unity classroom-friendly .gitignore
+# Keeps code, scenes, prefabs, settings
+# Excludes build outputs and caches
+# ------------------------------
+
+# OS
 .DS_Store
 Thumbs.db
 
-# --- Unity generated (HUGE - keep these out of Git) ---
+# Unity cache and build folders
 [Ll]ibrary/
 [Tt]emp/
 [Oo]bj/
@@ -14,10 +20,18 @@ Thumbs.db
 UserSettings/
 sysinfo.txt
 
-# --- Unity Asset Store helper ---
-Assets/AssetStoreTools*
+# Lightmap and baked data
+**/LightmapSnapshot.asset
+**/LightingData.asset
+**/ReflectionProbe-*.exr
+**/LightProbes.asset
 
-# --- IDE / project files ---
+# Large downloads or external assets (students can add their own)
+Assets/DownloadedAssets/
+Assets/Textures/HighRes/
+Assets/ExternalAssets/
+
+# Auto-generated VS/IDE files
 .vs/
 .idea/
 *.suo
@@ -32,9 +46,19 @@ Assets/AssetStoreTools*
 *.sln
 *.unityproj
 
-# --- Mobile build artifacts you don't want here ---
+# Mobile build outputs
 *.apk
 *.aab
 
-# --- Keep the site (GitHub Pages) content tracked ---
+# Unity Asset Store tools (optional)
+Assets/AssetStoreTools*
+
+# GitHub Pages build directory (allowed for WebGL exports)
 !docs/
+!docs/**/
+docs/**/Build/
+docs/**/TemplateData/
+
+# Keep essential project settings and packages
+!ProjectSettings/
+!Packages/manifest.json
